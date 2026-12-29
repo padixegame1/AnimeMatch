@@ -1,0 +1,842 @@
+body {
+    background: linear-gradient(135deg, #080808, #1c080b, #10090b);
+    background-attachment: fixed;
+    color: #f5eeee;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+header {
+    padding: 30px;
+    background: #100b0c;
+    border-bottom: 2px solid #dc2626;
+    box-shadow: 0 4px 25px rgba(220, 38, 38, 0.25);
+}
+
+h1 {
+    color: #ff4040;
+    font-size: 50px;
+    text-shadow: 0 0 18px rgba(255, 40, 40, 0.7);
+}
+
+h2 {
+    color: #ff7777;
+}
+
+main {
+    padding: 20px;
+}
+
+button {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #991b1b, #dc2626);
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+}
+
+.anime-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.anime-card {
+    background: #1c1416;
+    width: 220px;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #66232b;
+    cursor: pointer;
+}
+.anime-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #ff3030;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.35);
+}
+.anime-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.5);
+}
+
+.anime-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.anime-info {
+    padding: 15px;
+}
+
+.anime-info h3 {
+    color: #ff6666;
+    margin-bottom: 8px;
+}
+
+.anime-info p {
+    color: #d6c5c7;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+.anime-info button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.anime-info button:active {
+    transform: scale(0.96);
+}
+
+.notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    max-width: 300px;
+    background: #211416;
+    color: white;
+    padding: 18px 25px;
+    border: 1px solid #dc2626;
+    border-left: 5px solid #ef4444;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    opacity: 0;
+    transform: translateY(-30px) scale(0.9);
+    transition: 0.4s;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.anime-details {
+    display: none;
+    background: #1c1416;
+    border: 1px solid #dc2626;
+    border-radius: 18px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 40px auto;
+    color: white;
+    box-shadow: 0 10px 35px rgba(239, 68, 68, 0.2);
+}
+
+.anime-details h2 {
+    color: #ff6666;
+    font-size: 28px;
+}
+
+.anime-details p {
+    color: #d6c5c7;
+    line-height: 1.7;
+}
+
+.recommendation {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    max-width: 85%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: #1c1416;
+    color: white;
+    border: 2px solid #ef4444;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+    z-index: 9999;
+    text-align: center;
+}
+
+.recommendation.show {
+    display: block;
+}
+
+#recommendation-img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+#recommendation {
+    display: none;
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 350px;
+    background: #1a1a1a;
+    border: 1px solid #8b0000;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#recommendation.show {
+    display: block;
+}
+
+#recommendation h2 {
+    color: #ff4444;
+}
+
+#recommendation-genre {
+    color: #cccccc;
+}
+
+#recommendation-pluses {
+    text-align: left;
+    color: white;
+}
+.close-recommendation {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 20px 50px;
+    background: radial-gradient(
+        ellipse at 50% 100%,
+        #4a1018 0%,
+        #18090c 45%,
+        #080808 80%
+    );
+    border-bottom: 1px solid #8f202a;
+    box-shadow: 0 8px 35px rgba(220, 38, 38, 0.2);
+}
+
+.hero h1 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff1f1;
+    text-shadow:
+        0 0 12px #ef4444,
+        0 0 35px #b91c1c,
+        0 0 65px #7f1d1d;
+    animation: titleAppear 1.2s ease-out both;
+}
+
+.hero-line {
+    width: 180px;
+    height: 3px;
+    margin: 18px auto;
+    background: linear-gradient(
+        90deg, transparent, #ff3030, transparent
+    );
+    box-shadow: 0 0 15px #ef4444;
+    animation: lineAppear 1.5s ease-out both;
+}
+
+.hero p {
+    margin: 0;
+    color: #e8c5c8;
+    font-size: 18px;
+    letter-spacing: 2px;
+    animation: subtitleAppear 1.5s ease-out both;
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.9);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes lineAppear {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes subtitleAppear {
+    0%, 35% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero h1, .hero-line, .hero p {
+        animation: none;
+    }
+}
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 70px 20px;
+    background: radial-gradient(
+        ellipse at 50% 100%,
+        #650d1b 0%,
+        #21080e 45%,
+        #080808 85%
+    );
+    border-bottom: 1px solid #50121b;
+}
+
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background: conic-gradient(
+        transparent,
+        rgba(255, 30, 60, 0.18),
+        transparent 25%,
+        transparent 60%,
+        rgba(255, 60, 70, 0.12),
+        transparent 85%
+    );
+    animation: heroLight 18s linear infinite;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+    animation: heroEnter 1s ease-out both;
+}
+
+.hero-label {
+    color: #ff8290;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 0 0 14px;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -3px;
+    background: linear-gradient(
+        180deg, #ffffff 10%, #ffb3b3 45%, #ff253f 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #b91c1c);
+}
+
+.hero-subtitle {
+    color: #e5cbd0;
+    font-size: 18px;
+    margin: 12px 0 28px;
+}
+
+.hero-button {
+    padding: 16px 34px;
+    border: 1px solid #ff6575;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #9f1239, #ef233c);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 0 22px rgba(239, 35, 60, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 35px rgba(255, 50, 70, 0.7);
+}
+
+@keyframes heroLight {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-banner::before,
+    .hero-content {
+        animation: none;
+    }
+}
+/* Mobile version */
+
+* {
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .hero-banner {
+        padding: 40px 15px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
+
+    .hero-button {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+
+    .anime-container {
+        gap: 15px;
+    }
+
+    .anime-card {
+        width: 45%;
+    }
+
+    .anime-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.anime-card:hover img {
+    transform: scale(1.1);
+}
+
+    .anime-info {
+        padding: 10px;
+    }
+
+    .anime-info h3 {
+        font-size: 16px;
+    }
+
+    .anime-info button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .anime-details {
+        padding: 15px;
+        margin: 20px 10px;
+    }
+
+    .notification {
+        right: 10px;
+        top: 10px;
+        max-width: 90%;
+    }
+}
+/* ANIME ENERGY EFFECT */
+
+.hero-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.anime-energy {
+    position: absolute;
+    width: 380px;
+    height: 230px;
+    max-width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(ellipse, rgba(255, 20, 50, 0.25), transparent 70%);
+
+    animation: energyPulse 3s ease-in-out infinite;
+}
+
+.anime-energy::before,
+.anime-energy::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 2px solid transparent;
+    border-top-color: rgba(255, 45, 65, 0.8);
+    border-bottom-color: rgba(255, 45, 65, 0.5);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 8px #ff1744);
+    animation: energySpin 5s linear infinite;
+}
+
+.anime-energy::after {
+    inset: 35px;
+    border-top-color: #ff5268;
+    border-bottom-color: transparent;
+    animation: energySpin 3s linear infinite reverse;
+}
+
+@keyframes energyPulse {
+    0%, 100% {
+        opacity: 0.5;
+        scale: 0.9;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.12;
+    }
+}
+
+@keyframes energySpin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .anime-energy,
+    .anime-energy::before,
+    .anime-energy::after {
+        animation: none;
+    }
+}
+/* ANIME CINEMATIC SCENE */
+
+.anime-scene {
+    position: absolute;
+    inset: -40px 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.anime-aura {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(180, 0, 30, 0.4),
+        rgba(120, 0, 20, 0.15) 45%,
+        transparent 70%
+    );
+    animation: auraPulse 3s ease-in-out infinite;
+}
+
+.anime-character {
+    position: absolute;
+    width: 190px;
+    height: 280px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -45%);
+    opacity: 0.25;
+    background: linear-gradient(
+        180deg,
+        #000 0%,
+        #180307 65%,
+        transparent 100%
+    );
+    clip-path: polygon(
+        40% 0%, 60% 0%, 75% 12%, 85% 35%,
+        100% 55%, 78% 65%, 90% 100%,
+        10% 100%, 22% 65%, 0% 55%,
+        15% 35%, 25% 12%
+    );
+    animation: characterReveal 2s ease-out both;
+}
+
+.anime-particles span {
+    position: absolute;
+    bottom: -10px;
+    left: calc(var(--i, 1) * 12%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff4055;
+    box-shadow: 0 0 12px #ff173d;
+    animation: particleRise 4s linear infinite;
+}
+
+.anime-particles span:nth-child(2) { left: 20%; animation-delay: 1s; }
+.anime-particles span:nth-child(3) { left: 35%; animation-delay: 2s; }
+.anime-particles span:nth-child(4) { left: 48%; animation-delay: .5s; }
+.anime-particles span:nth-child(5) { left: 60%; animation-delay: 1.5s; }
+.anime-particles span:nth-child(6) { left: 72%; animation-delay: 2.5s; }
+.anime-particles span:nth-child(7) { left: 84%; animation-delay: .8s; }
+.anime-particles span:nth-child(8) { left: 95%; animation-delay: 1.8s; }
+
+@keyframes auraPulse {
+    0%, 100% { opacity: .5; scale: .9; }
+    50% { opacity: 1; scale: 1.15; }
+}
+
+@keyframes characterReveal {
+    from { opacity: 0; filter: blur(15px); }
+    to { opacity: .25; filter: blur(0); }
+}
+
+@keyframes particleRise {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-350px); opacity: 0; }
+}
+/* Cinematic intro sequence */
+
+.anime-character {
+    animation: characterIntro 2s ease-out both;
+}
+
+.anime-aura {
+    animation: auraIntro 3s ease-in-out 1s both;
+}
+
+.hero-label {
+    animation: textIntro 1s ease-out 2s both;
+}
+
+.hero-title {
+    animation: titleIntro 1.5s cubic-bezier(.16, 1, .3, 1) 2.5s both;
+}
+
+.hero-subtitle {
+    animation: textIntro 1s ease-out 3.5s both;
+}
+
+.hero-button {
+    animation: textIntro 1s ease-out 4s both;
+}
+
+@keyframes characterIntro {
+    from {
+        opacity: 0;
+        filter: blur(20px);
+        transform: translate(-50%, -35%) scale(1.2);
+    }
+    to {
+        opacity: .25;
+        filter: blur(0);
+        transform: translate(-50%, -45%) scale(1);
+    }
+}
+
+@keyframes auraIntro {
+    from {
+        opacity: 0;
+        scale: .4;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes titleIntro {
+    from {
+        opacity: 0;
+        transform: scale(1.5);
+        filter: blur(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes textIntro {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.search-box {
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto 35px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 20px;
+    background: #151515;
+    border: 2px solid #8b0000;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.15);
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box input:focus {
+    border-color: #ff3030;
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.45);
+}
+#search-results {
+    width: 100%;
+    max-width: 450px;
+    margin: -25px auto 30px;
+    position: relative;
+    z-index: 100;
+}
+
+.search-result-item {
+    background: #181818;
+    color: white;
+    padding: 14px 20px;
+    border: 1px solid #333;
+    border-bottom: 1px solid #8b0000;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-result-item:hover {
+    background: #350909;
+    color: #ff4545;
+    padding-left: 26px;
+}
+
+.search-result-item:first-child {
+    border-radius: 10px 10px 0 0;
+}
+
+.search-result-item:last-child {
+    border-radius: 0 0 10px 10px;
+}
+.anime-detail-image {
+    width: 220px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+@keyframes animeDetailsOpen {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.anime-details {
+    animation: animeDetailsOpen 0.5s ease;
+}
+
+.anime-detail-image {
+    animation: animeDetailsOpen 0.7s ease;
+}
+.anime-categories button.active {
+    background: #a00000;
+    border-color: #ff3030;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+.anime-sort {
+    margin: 20px auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.anime-sort select {
+    background: #1c1416;
+    color: white;
+    border: 1px solid #8b0000;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+.anime-sort select:focus {
+    border-color: #ff3030;
+    box-shadow: 0 0 12px red;
+}
+.anime-info button {
+    margin: 6px 4px;
+}

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero-banner">
+    <div class="hero-content">
+    <div class="anime-scene">
+    <div class="anime-aura"></div>
+    <div class="anime-character"></div>
+
+    <div class="anime-particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+        <p class="hero-label">✦ ANIME UNIVERSE ✦</p>
+
+        <h1 class="hero-title">Anime Match</h1>
+
+        <p class="hero-subtitle">
+            Find your next anime adventure
+        </p>
+<div id="recommendation">
+    <h2 id="recommendation-title"></h2>
+
+    <img id="recommendation-img" src="" alt="Anime poster" width="200">
+
+    <p id="recommendation-genre"></p>
+
+    <ul id="recommendation-pluses"></ul>
+</div>
+        <button class="hero-button" onclick="suggestAnime()">
+            ✦ Suggest an Anime
+        </button>
+    </div>
+</header>
+
+<main>
+    <div id="anime-details" style="display: none;">
+        <button onclick="closeAnime()">← Back to Anime</button>
+
+        <h2 id="anime-title"></h2>
+
+        <img id="anime-detail-image" src="" alt="Anime poster" width="250">
+
+        <p id="anime-description"></p>
+
+        <p><strong>Genre:</strong> <span id="anime-genre"></span></p>
+
+        <p><strong>Status:</strong> <span id="anime-status"></span></p>
+    </div>
+</main>
+<div id="notification" class="notification">
+    <span id="notification-text"></span>
+</div>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="anime-search"
+        placeholder="Search anime..."
+        oninput="searchAnime()"
+    >
+</div>
+<div id="search-results"></div>
+
+
+<p id="anime-count">16 Anime Available</p>
+
+<div class="favorites-section">
+    <h2>⭐ My Favorites</h2>
+    <div id="favorites-container" class="anime-container"></div>
+</div>
+
+<h3>Janres</h3>
+
+<div class="anime-categories">
+    <button onclick="filterAnime('All')">All</button>
+    <button onclick="filterAnime('Action')">Action</button>
+    <button onclick="filterAnime('Fantasy')">Fantasy</button>
+    <button onclick="filterAnime('Sports')">Sports</button>
+    <button onclick="filterAnime('Comedy')">Comedy</button>
+    <button onclick="filterAnime('Drama')">Drama</button>
+</div>
+
+</div>
+
+<div class="anime-sort">
+    <label for="anime-sort">Sort by:</label>
+    <select id="anime-sort" onchange="sortAnime(this.value)">
+        <option value="default">Default</option>
+        <option value="az">A - Z</option>
+        <option value="za">Z - A</option>
+        <option value="votes">Most Voted ❤️</option>
+    </select>
+</div>
+<h2>Popular Anime</h2>
+
+<div class="anime-container" id="anime-container">
+
+    <div class="anime-card" onclick="openAnime('Jujutsu Kaisen')">
+        <img src="https://jujutsukaisen.jp/images/top_r/mv_re_new.jpg" alt="Jujutsu Kaisen poster">
+        <div class="anime-info">
+            <h3>Jujutsu Kaisen</h3>
+            <p>Action • Fantasy • Supernatural</p>
+            <button onclick="event.stopPropagation(); voteAnime('Jujutsu Kaisen')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Jujutsu Kaisen')">⭐ Favorite</button>
+            <p id="votes-Jujutsu Kaisen">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Demon Slayer')">
+        <img src="images/demon-slayer.jpg" alt="Demon Slayer poster">
+        <div class="anime-info">
+            <h3>Demon Slayer</h3>
+            <p>Action • Adventure • Fantasy</p>
+            <button onclick="event.stopPropagation(); voteAnime('Demon Slayer')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Demon Slayer')">⭐ Favorite</button>
+            <p id="votes-Demon Slayer">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Solo Leveling')">
+        <img src="images/solo-leveling.jpg" alt="Solo Leveling poster">
+        <div class="anime-info">
+            <h3>Solo Leveling</h3>
+            <p>Action • Fantasy • Adventure</p>
+            <button onclick="event.stopPropagation(); voteAnime('Solo Leveling')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Solo Leveling')">⭐ Favorite</button>
+            <p id="votes-Solo Leveling">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Naruto')">
+        <img src="images/naruto.jpg" alt="Naruto poster">
+        <div class="anime-info">
+            <h3>Naruto</h3>
+            <p>Action • Adventure • Fantasy</p>
+            <button onclick="event.stopPropagation(); voteAnime('Naruto')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Naruto')">⭐ Favorite</button>
+            <p id="votes-Naruto">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Attack on Titan')">
+        <img src="images/attack-on-titan.jpg" alt="Attack on Titan">
+        <div class="anime-info">
+            <h3>Attack on Titan</h3>
+            <p>Action • Drama • Fantasy</p>
+            <button onclick="event.stopPropagation(); voteAnime('Attack on Titan')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Attack on Titan')">⭐ Favorite</button>
+            <p id="votes-Attack on Titan">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('One Punch Man')">
+        <img src="images/one-punch-man.jpg" alt="One Punch Man">
+        <div class="anime-info">
+            <h3>One Punch Man</h3>
+            <p>Action • Comedy • Superhero</p>
+            <button onclick="event.stopPropagation(); voteAnime('One Punch Man')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('One Punch Man')">⭐ Favorite</button>
+            <p id="votes-One Punch Man">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Death Note')">
+        <img src="images/death-note.jpg" alt="Death Note">
+        <div class="anime-info">
+            <h3>Death Note</h3>
+            <p>Mystery • Thriller • Supernatural</p>
+            <button onclick="event.stopPropagation(); voteAnime('Death Note')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Death Note')">⭐ Favorite</button>
+            <p id="votes-Death Note">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Blue Lock')">
+        <img src="images/blue-lock.jpg" alt="Blue Lock">
+        <div class="anime-info">
+            <h3>Blue Lock</h3>
+            <p>Sports • Drama</p>
+            <button onclick="event.stopPropagation(); voteAnime('Blue Lock')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Blue Lock')">⭐ Favorite</button>
+            <p id="votes-Blue Lock">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Haikyuu!!')">
+        <img src="images/haikyuu.jpg" alt="Haikyuu">
+        <div class="anime-info">
+            <h3>Haikyuu!!</h3>
+            <p>Sports • Comedy • Drama</p>
+            <button onclick="event.stopPropagation(); voteAnime('Haikyuu!!')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Haikyuu!!')">⭐ Favorite</button>
+            <p id="votes-Haikyuu!!">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Oshi no Ko')">
+        <img src="images/oshi-no-ko.jpg" alt="Oshi no Ko">
+        <div class="anime-info">
+            <h3>Oshi no Ko</h3>
+            <p>Drama • Mystery • Supernatural</p>
+            <button onclick="event.stopPropagation(); voteAnime('Oshi no Ko')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Oshi no Ko')">⭐ Favorite</button>
+            <p id="votes-Oshi no Ko">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Chainsaw Man')">
+        <img src="images/chainsaw-man.jpg" alt="Chainsaw Man">
+        <div class="anime-info">
+            <h3>Chainsaw Man</h3>
+            <p>Action • Fantasy • Horror</p>
+            <button onclick="event.stopPropagation(); voteAnime('Chainsaw Man')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Chainsaw Man')">⭐ Favorite</button>
+            <p id="votes-Chainsaw Man">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Tokyo Ghoul')">
+        <img src="images/tokyo-ghoul.jpg" alt="Tokyo Ghoul">
+        <div class="anime-info">
+            <h3>Tokyo Ghoul</h3>
+            <p>Action • Dark Fantasy • Horror</p>
+            <button onclick="event.stopPropagation(); voteAnime('Tokyo Ghoul')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Tokyo Ghoul')">⭐ Favorite</button>
+            <p id="votes-Tokyo Ghoul">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('My Hero Academia')">
+        <img src="images/my-hero-academia.jpg" alt="My Hero Academia">
+        <div class="anime-info">
+            <h3>My Hero Academia</h3>
+            <p>Action • Superhero • Adventure</p>
+            <button onclick="event.stopPropagation(); voteAnime('My Hero Academia')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('My Hero Academia')">⭐ Favorite</button>
+            <p id="votes-My Hero Academia">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Hunter x Hunter')">
+        <img src="images/hunter-x-hunter.jpg" alt="Hunter x Hunter">
+        <div class="anime-info">
+            <h3>Hunter x Hunter</h3>
+            <p>Adventure • Action • Fantasy</p>
+            <button onclick="event.stopPropagation(); voteAnime('Hunter x Hunter')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Hunter x Hunter')">⭐ Favorite</button>
+            <p id="votes-Hunter x Hunter">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Spy x Family')">
+        <img src="images/spy-x-family.jpg" alt="Spy x Family">
+        <div class="anime-info">
+            <h3>Spy x Family</h3>
+            <p>Action • Comedy • Spy</p>
+            <button onclick="event.stopPropagation(); voteAnime('Spy x Family')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Spy x Family')">⭐ Favorite</button>
+            <p id="votes-Spy x Family">Votes: 0</p>
+        </div>
+    </div>
+
+    <div class="anime-card" onclick="openAnime('Frieren')">
+        <img src="images/frieren.jpg" alt="Frieren">
+        <div class="anime-info">
+            <h3>Frieren</h3>
+            <p>Adventure • Fantasy • Drama</p>
+            <button onclick="event.stopPropagation(); voteAnime('Frieren')">❤️ Vote</button>
+            <button onclick="event.stopPropagation(); toggleFavorite('Frieren')">⭐ Favorite</button>
+            <p id="votes-Frieren">Votes: 0</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+
+function showNotification(message) {
+    const notification = document.getElementById("notification");
+    const text = document.getElementById("notification-text");
+
+    text.textContent = message;
+    notification.classList.add("show");
+
+    setTimeout(() => {
+        notification.classList.remove("show");
+    }, 2500);
+}
+
+function openAnime(anime) {
+    const animeData = {
+    "Jujutsu Kaisen": {
+        description: "Yuji Itadori is an ordinary student whose life changes after he swallows a cursed finger. He enters the world of Jujutsu Sorcerers, where he meets powerful enemies, makes new friends and fights dangerous curses.",
+        genre: "Action, Fantasy, Supernatural",
+        status: "Available"
+    },
+
+    "Demon Slayer": {
+        description: "Tanjiro Kamado returns home to find his family attacked by demons. His sister Nezuko is the only survivor, but she has become a demon. Tanjiro joins the Demon Slayer Corps to find a cure and protect other people.",
+        genre: "Action, Adventure, Fantasy",
+        status: "Available"
+    },
+
+    "Solo Leveling": {
+        description: "Sung Jinwoo is known as the weakest hunter in a world filled with dangerous monsters. After a mysterious event, he receives a special system that allows him to become stronger. His journey leads him to discover incredible powers and secrets.",
+        genre: "Action, Fantasy, Adventure",
+        status: "Available"
+    },
+
+    "Naruto": {
+        description: "Naruto Uzumaki is a young ninja who dreams of becoming the strongest leader of his village, the Hokage. Although many people avoid him, Naruto never gives up. Along his journey, he makes friends, faces powerful enemies and discovers the meaning of friendship.",
+        genre: "Action, Adventure, Fantasy",
+        status: "Available"
+    },
+
+    "Attack on Titan": {
+        description: "Humanity lives behind enormous walls to protect itself from mysterious giant creatures called Titans. Eren Yeager dreams of seeing the world beyond the walls. After a terrible event changes his life, he joins the military and discovers shocking secrets.",
+        genre: "Action, Drama, Dark Fantasy",
+        status: "Available"
+    },
+
+    "One Punch Man": {
+        description: "Saitama is a hero who can defeat almost any enemy with just one punch. However, being incredibly powerful makes his life surprisingly boring. Together with other heroes, he faces strange monsters and dangerous threats.",
+        genre: "Action, Comedy, Superhero",
+        status: "Available"
+    },
+
+    "Death Note": {
+        description: "Light Yagami discovers a mysterious notebook called the Death Note. Anyone whose name is written in it will die. Light decides to use this power to create his idea of a perfect world, but a brilliant detective named L begins investigating him.",
+        genre: "Mystery, Thriller, Supernatural",
+        status: "Available"
+    },
+
+    "Blue Lock": {
+        description: "After Japan struggles to succeed in international football, a special training project called Blue Lock is created. Young talented players compete against each other to become the world's greatest striker. Isagi Yoichi must improve his skills and discover his own playing style.",
+        genre: "Sports, Drama",
+        status: "Available"
+    },
+
+    "Haikyuu!!": {
+        description: "Shoyo Hinata dreams of becoming a great volleyball player despite his short height. After joining Karasuno High School, he meets talented teammates and rivals. Together, they work hard to become one of the best volleyball teams.",
+        genre: "Sports, Comedy, Drama",
+        status: "Available"
+    },
+
+    "Oshi no Ko": {
+        description: "A young doctor becomes connected to the world of entertainment through an unexpected event involving a famous idol. The story follows the lives of two siblings as they explore the secrets, challenges and hidden realities of the entertainment industry.",
+        genre: "Drama, Mystery, Supernatural",
+        status: "Available"
+    },
+
+    "Chainsaw Man": {
+        description: "Denji is a young man struggling with debt who works as a Devil Hunter alongside his companion Pochita. After a life-changing event, he gains the ability to transform into Chainsaw Man. His new life brings dangerous missions, unexpected friendships and powerful enemies.",
+        genre: "Action, Dark Fantasy, Horror",
+        status: "Available"
+    },
+
+    "Tokyo Ghoul": {
+        description: "Ken Kaneki is an ordinary university student whose life changes after a dangerous encounter. He becomes a half-ghoul and must learn to survive between human and ghoul society. His journey explores identity, friendship and the struggle to find his place in the world.",
+        genre: "Action, Dark Fantasy, Horror",
+        status: "Available"
+    },
+
+    "My Hero Academia": {
+        description: "In a world where most people have special abilities called Quirks, Izuku Midoriya is born without one. Despite this, he dreams of becoming a great hero. His life changes when he meets the legendary hero All Might and gets a chance to study at a hero academy.",
+        genre: "Action, Superhero, Adventure",
+        status: "Available"
+    },
+
+    "Hunter x Hunter": {
+        description: "Gon Freecss dreams of becoming a Hunter and finding his father, who left him when he was young. During his journey, Gon meets loyal friends, faces difficult challenges and discovers a world full of powerful abilities and dangerous adventures.",
+        genre: "Adventure, Action, Fantasy",
+        status: "Available"
+    },
+
+    "Spy x Family": {
+        description: "A secret agent known as Twilight must create a fake family to complete an important mission. Without knowing each other's secrets, he becomes a father, his wife is an assassin and their daughter can read minds. Together, they experience funny and unexpected adventures.",
+        genre: "Action, Comedy, Spy",
+        status: "Available"
+    },
+
+    "Frieren": {
+        description: "After defeating the Demon King, the elven mage Frieren begins a new journey. Because elves live much longer than humans, she starts understanding how important friendships and memories are. Her adventure is filled with magic, emotion and discoveries.",
+        genre: "Adventure, Fantasy, Drama",
+        status: "Available"
+    }
+};
+
+    const selectedAnime = animeData[anime];
+
+    if (!selectedAnime) {
+        showNotification("Anime not found!");
+        return;
+    }
+
+    document.getElementById("anime-container").style.display = "none";
+    document.getElementById("anime-details").style.display = "block";
+
+    document.getElementById("anime-title").textContent = anime;
+    const animeImages = {
+    "Jujutsu Kaisen": "https://jujutsukaisen.jp/images/top_r/mv_re_new.jpg",
+    "Demon Slayer": "images/demon-slayer.jpg",
+    "Solo Leveling": "images/solo-leveling.jpg",
+    "Naruto": "images/naruto.jpg",
+    "Attack on Titan": "images/attack-on-titan.jpg",
+    "One Punch Man": "images/one-punch-man.jpg",
+    "Death Note": "images/death-note.jpg",
+    "Blue Lock": "images/blue-lock.jpg",
+    "Haikyuu!!": "images/haikyuu.jpg",
+    "Oshi no Ko": "images/oshi-no-ko.jpg",
+    "Chainsaw Man": "images/chainsaw-man.jpg",
+    "Tokyo Ghoul": "images/tokyo-ghoul.jpg",
+    "My Hero Academia": "images/my-hero-academia.jpg",
+    "Hunter x Hunter": "images/hunter-x-hunter.jpg",
+    "Spy x Family": "images/spy-x-family.jpg",
+    "Frieren": "images/frieren.jpg"
+};
+
+document.getElementById("anime-detail-image").src = animeImages[anime];
+    document.getElementById("anime-description").textContent = selectedAnime.description;
+    document.getElementById("anime-genre").textContent = selectedAnime.genre;
+    document.getElementById("anime-status").textContent = selectedAnime.status;
+
+    showNotification("Welcome to " + anime + "!");
+}
+
+function closeAnime() {
+    document.getElementById("anime-details").style.display = "none";
+    document.getElementById("anime-container").style.display = "flex";
+}
+function voteAnime(name) {
+    const counter = document.getElementById("votes-" + name);
+
+    let votes = Number(localStorage.getItem("votes-" + name)) || 0;
+    const voted = localStorage.getItem("voted-" + name) === "true";
+
+    if (voted) {
+        votes = Math.max(0, votes - 1);
+        localStorage.setItem("voted-" + name, "false");
+        showNotification("Vote removed!");
+    } else {
+        votes++;
+        localStorage.setItem("voted-" + name, "true");
+        showNotification("You voted for " + name + "!");
+    }
+
+    localStorage.setItem("votes-" + name, votes);
+    counter.textContent = "Votes: " + votes;
+}
+function suggestAnime() {
+   const animeList = [
+    {
+        name: "Jujutsu Kaisen",
+        genre: "Action • Fantasy • Supernatural",
+        image: "https://jujutsukaisen.jp/images/top_r/mv_re_new.jpg",
+        pluses: ["Amazing animation", "Epic battles", "Interesting characters"]
+    },
+    {
+        name: "Demon Slayer",
+        genre: "Action • Adventure • Fantasy",
+        image: "images/demon-slayer.jpg",
+        pluses: ["Beautiful animation", "Emotional story", "Epic fighting scenes"]
+    },
+    {
+        name: "Solo Leveling",
+        genre: "Action • Fantasy • Adventure",
+        image: "images/solo-leveling.jpg",
+        pluses: ["Powerful main character", "Amazing abilities", "Exciting story"]
+    },
+    {
+        name: "Naruto",
+        genre: "Action • Adventure",
+        image: "images/naruto.jpg",
+        pluses: ["Great story", "Amazing characters", "Epic battles"]
+    },
+    {
+        name: "Attack on Titan",
+        genre: "Action • Drama • Fantasy",
+        image: "images/attack-on-titan.jpg",
+        pluses: ["Amazing plot", "Great animation", "Strong emotions"]
+    },
+    {
+        name: "One Punch Man",
+        genre: "Action • Comedy",
+        image: "images/one-punch-man.jpg",
+        pluses: ["Funny moments", "Powerful hero", "Great fights"]
+    },
+    {
+        name: "Death Note",
+        genre: "Mystery • Thriller",
+        image: "images/death-note.jpg",
+        pluses: ["Mind games", "Interesting story", "Smart characters"]
+    },
+    {
+        name: "Blue Lock",
+        genre: "Sports • Drama",
+        image: "images/blue-lock.jpg",
+        pluses: ["Football action", "Strong competition", "Exciting matches"]
+    },
+    {
+        name: "Haikyuu!!",
+        genre: "Sports • Comedy",
+        image: "images/haikyuu.jpg",
+        pluses: ["Teamwork", "Funny characters", "Amazing matches"]
+    },
+    {
+        name: "Oshi no Ko",
+        genre: "Drama • Mystery",
+        image: "images/oshi-no-ko.jpg",
+        pluses: ["Unique story", "Great characters", "Surprising moments"]
+    },
+    {
+        name: "Chainsaw Man",
+        genre: "Action • Dark Fantasy",
+        image: "images/chainsaw-man.jpg",
+        pluses: ["Unique action", "Interesting characters", "Great animation"]
+    },
+    {
+        name: "Tokyo Ghoul",
+        genre: "Dark Fantasy • Drama",
+        image: "images/tokyo-ghoul.jpg",
+        pluses: ["Dark atmosphere", "Emotional story", "Memorable music"]
+    },
+    {
+        name: "My Hero Academia",
+        genre: "Action • Superhero",
+        image: "images/my-hero-academia.jpg",
+        pluses: ["Superpowers", "Great heroes", "Exciting battles"]
+    },
+    {
+        name: "Hunter x Hunter",
+        genre: "Adventure • Fantasy",
+        image: "images/hunter-x-hunter.jpg",
+        pluses: ["Amazing adventure", "Smart battles", "Great characters"]
+    },
+    {
+        name: "Spy x Family",
+        genre: "Comedy • Action",
+        image: "images/spy-x-family.jpg",
+        pluses: ["Funny moments", "Lovely characters", "Secret missions"]
+    },
+    {
+        name: "Frieren",
+        genre: "Fantasy • Adventure",
+        image: "images/frieren.jpg",
+        pluses: ["Beautiful world", "Emotional story", "Great atmosphere"]
+    }
+];
+
+   let lastAnime = localStorage.getItem("lastSuggestedAnime");
+
+let availableAnime = animeList.filter(
+    item => item.name !== lastAnime
+);
+
+const anime = availableAnime[
+    Math.floor(Math.random() * availableAnime.length)
+];
+
+localStorage.setItem("lastSuggestedAnime", anime.name);
+
+    document.getElementById("recommendation-title").textContent = anime.name;
+
+    document.getElementById("recommendation-img").src = anime.image;
+
+    document.getElementById("recommendation-genre").textContent = anime.genre;
+
+    document.getElementById("recommendation-pluses").innerHTML =
+        anime.pluses.map(p => "<li>✔ " + p + "</li>").join("");
+
+    document.getElementById("recommendation").classList.add("show");
+}
+
+
+function closeRecommendation() {
+    document.getElementById("recommendation").classList.remove("show");
+}
+function searchAnime() {
+    const input = document.getElementById("anime-search").value.toLowerCase().trim();
+    const results = document.getElementById("search-results");
+    const animeCards = document.querySelectorAll(".anime-card");
+
+    results.innerHTML = "";
+
+    if (input === "") {
+        animeCards.forEach(card => card.style.display = "block");
+        return;
+    }
+
+    animeCards.forEach(card => card.style.display = "none");
+
+   const animeNames = [
+    "Jujutsu Kaisen",
+    "Demon Slayer",
+    "Solo Leveling",
+    "Naruto",
+    "Attack on Titan",
+    "One Punch Man",
+    "Death Note",
+    "Blue Lock",
+    "Haikyuu!!",
+    "Oshi no Ko",
+    "Chainsaw Man",
+    "Tokyo Ghoul",
+    "My Hero Academia",
+    "Hunter x Hunter",
+    "Spy x Family",
+    "Frieren"
+];
+
+    const matches = animeNames.filter(name =>
+        name.toLowerCase().includes(input)
+    );
+
+    matches.forEach(name => {
+        const item = document.createElement("div");
+        item.textContent = name;
+        item.className = "search-result-item";
+
+        item.onclick = function() {
+    results.innerHTML = "";
+    document.getElementById("anime-search").value = "";
+
+    animeCards.forEach(card => {
+        card.style.display = "block";
+    });
+
+    openAnime(name);
+};
+
+        results.appendChild(item);
+    });
+}
+function filterAnime(genre) {
+    const animeCards = document.querySelectorAll(".anime-card");
+    const categoryButtons = document.querySelectorAll(".anime-categories button");
+
+    categoryButtons.forEach(button => {
+        button.classList.remove("active");
+
+        if (button.textContent.trim() === genre) {
+            button.classList.add("active");
+        }
+    });
+
+    animeCards.forEach(card => {
+        const cardGenre = card.querySelector(".anime-info p").textContent;
+
+        if (genre === "All" || cardGenre.includes(genre)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+function sortAnime(sortType) {
+    const container = document.getElementById("anime-container");
+    const cards = Array.from(container.querySelectorAll(".anime-card"));
+
+    cards.sort((a, b) => {
+        const nameA = a.querySelector("h3").textContent;
+        const nameB = b.querySelector("h3").textContent;
+
+        if (sortType === "az") {
+            return nameA.localeCompare(nameB);
+        }
+
+        if (sortType === "za") {
+            return nameB.localeCompare(nameA);
+        }
+
+        if (sortType === "votes") {
+            const votesA = parseInt(localStorage.getItem("votes-" + nameA)) || 0;
+            const votesB = parseInt(localStorage.getItem("votes-" + nameB)) || 0;
+            return votesB - votesA;
+        }
+
+        return 0;
+    });
+
+    cards.forEach(card => container.appendChild(card));
+}
+function toggleFavorite(anime) {
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if (favorites.includes(anime)) {
+        favorites = favorites.filter(item => item !== anime);
+        showNotification(anime + " removed from Favorites!");
+    } else {
+        favorites.push(anime);
+        showNotification(anime + " added to Favorites!");
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    displayFavorites();
+}
+
+function displayFavorites() {
+    const container = document.getElementById("favorites-container");
+    const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    container.innerHTML = "";
+
+    const cards = document.querySelectorAll("#anime-container .anime-card");
+
+    cards.forEach(card => {
+        const title = card.querySelector("h3").textContent.trim();
+        const button = card.querySelector(".anime-info button:nth-of-type(2)");
+
+        if (button) {
+            if (favorites.includes(title)) {
+                button.textContent = "⭐ Added";
+            } else {
+                button.textContent = "⭐ Favorite";
+            }
+        }
+    });
+
+    favorites.forEach(anime => {
+        cards.forEach(card => {
+            const title = card.querySelector("h3").textContent.trim();
+
+            if (title === anime) {
+                const clone = card.cloneNode(true);
+                container.appendChild(clone);
+            }
+        });
+    });
+}
+</script>
+</body>
+</html>
